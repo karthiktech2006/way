@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#060913">
+  <meta name="description" content="A little journey, made just for Muthu — Birthday Surprise">
+  <title>For Muthu ✨ | A Little Journey</title>
+
+  <!-- Google Fonts for cinematic elegance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient Deep Space Canvas (Continuous across the journey) -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Celebration Confetti Canvas for Page 3 -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Audio Experience Toggle (Web Audio API - Synthesized soft melodic chimes) -->
+  <button id="sound-toggle" class="sound-toggle-btn" aria-label="Toggle subtle sound effects" title="Subtle Sound Chimes">
+    <svg class="sound-icon sound-on-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+    </svg>
+    <svg class="sound-icon sound-off-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <line x1="23" y1="9" x2="17" y2="15"></line>
+      <line x1="17" y1="9" x2="23" y2="15"></line>
+    </svg>
+    <span class="sound-btn-text">Audio</span>
+  </button>
+
+  <!-- App Wrapper for smooth screen transitions -->
+  <main id="app-container">
+
+    <!-- ========================================== -->
+    <!-- PAGE 1: INTERACTIVE BIRTHDAY GAME          -->
+    <!-- ========================================== -->
+    <section id="page-1" class="page-screen active" aria-label="Star Collecting Game">
+      <div class="screen-content game-screen-layout">
+        
+        <!-- Header Tagline -->
+        <header class="game-header">
+          <div class="glow-badge">
+            <span class="badge-sparkle">✦</span>
+            <span>A LITTLE SURPRISE FOR YOU</span>
+            <span class="badge-sparkle">✦</span>
+          </div>
+
+          <h1 class="main-title">Hey, birthday girl ✨</h1>
+
+          <div class="intro-description">
+            <p>Before your surprise...</p>
+            <p class="accent-subtitle">I have a tiny little challenge just for you.</p>
+          </div>
+
+          <div class="game-instructions-box">
+            <div class="instruction-dot"></div>
+            <p class="instruction-text">Collect <strong>5 glowing stars</strong> to unlock your surprise.</p>
+          </div>
+        </header>
+
+        <!-- Dynamic Message Ribbon (Displays star messages) -->
+        <div class="message-reveal-container" id="message-reveal-box" aria-live="polite">
+          <div class="message-icon">✨</div>
+          <p class="message-text" id="revealed-message">Tap on any floating star to begin...</p>
+        </div>
+
+        <!-- Interactive Constellation / Star Sky Field -->
+        <div class="star-field-area" id="star-field" role="region" aria-label="Interactive Stars Field">
+          <!-- Background Constellation Connecting Lines SVG -->
+          <svg class="constellation-lines" id="constellation-svg" aria-hidden="true"></svg>
+
+          <!-- Star 1 -->
+          <button class="interactive-star" id="star-1" data-index="1" aria-label="Collect Star 1">
+            <div class="star-glow"></div>
+            <div class="star-core">
+              <svg viewBox="0 0 24 24" class="star-svg">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+            </div>
+            <span class="star-label">Star 1</span>
+          </button>
+
+          <!-- Star 2 -->
+          <button class="interactive-star" id="star-2" data-index="2" aria-label="Collect Star 2">
+            <div class="star-glow"></div>
+            <div class="star-core">
+              <svg viewBox="0 0 24 24" class="star-svg">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+            </div>
+            <span class="star-label">Star 2</span>
+          </button>
+
+          <!-- Star 3 -->
+          <button class="interactive-star" id="star-3" data-index="3" aria-label="Collect Star 3">
+            <div class="star-glow"></div>
+            <div class="star-core">
+              <svg viewBox="0 0 24 24" class="star-svg">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+            </div>
+            <span class="star-label">Star 3</span>
+          </button>
+
+          <!-- Star 4 -->
+          <button class="interactive-star" id="star-4" data-index="4" aria-label="Collect Star 4">
+            <div class="star-glow"></div>
+            <div class="star-core">
+              <svg viewBox="0 0 24 24" class="star-svg">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+            </div>
+            <span class="star-label">Star 4</span>
+          </button>
+
+          <!-- Star 5 -->
+          <button class="interactive-star" id="star-5" data-index="5" aria-label="Collect Star 5">
+            <div class="star-glow"></div>
+            <div class="star-core">
+              <svg viewBox="0 0 24 24" class="star-svg">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+            </div>
+            <span class="star-label">Star 5</span>
+          </button>
+        </div>
+
+        <!-- Progress and Completion Section -->
+        <footer class="game-footer">
+          <!-- Star Counter & Track -->
+          <div class="progress-wrap">
+            <div class="progress-info">
+              <span class="progress-label">Your Constellation</span>
+              <span class="progress-count" id="star-progress-text">0 / 5 stars</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="5" id="progress-bar-element">
+              <div class="progress-fill" id="progress-fill-bar"></div>
+            </div>
+          </div>
+
+          <!-- Unlocked Message and Next Action Button -->
+          <div class="unlock-zone">
+            <p class="completion-message" id="completion-text">
+              You found them all! Your surprise is waiting 💙
+            </p>
+            <button id="unlock-surprise-btn" class="action-btn locked" disabled aria-label="Open Your Surprise">
+              <span class="btn-lock-icon" id="lock-icon" aria-hidden="true">🔒</span>
+              <span class="btn-text">Open Your Surprise</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </footer>
+
+      </div>
+    </section>
+
+
+    <!-- ========================================== -->
+    <!-- PAGE 2: PERSONAL EMOTIONAL LETTER          -->
+    <!-- ========================================== -->
+    <section id="page-2" class="page-screen" aria-label="Emotional Letter for Muthu">
+      <div class="screen-content letter-screen-layout">
+
+        <!-- Top Navigation / Progress Indicator -->
+        <div class="letter-top-bar">
+          <div class="back-pill-wrap">
+            <span class="letter-badge">A Heartfelt Note</span>
+          </div>
+          <div class="scroll-hint-pill">
+            <span class="scroll-dot"></span>
+            <span>Scroll gently to read</span>
+          </div>
+        </div>
+
+        <!-- Handwritten Digital Letter Envelope / Card -->
+        <article class="letter-card" id="letter-card-scroll">
+          
+          <!-- Letter Card Header -->
+          <header class="letter-header">
+            <div class="letter-crest">
+              <span class="crest-symbol">❦</span>
+            </div>
+            <h2 class="letter-main-heading">
+              Some friendships just happen.<br>
+              <span class="heading-accent">And some become chapters you never want to forget. ❤️</span>
+            </h2>
+            <div class="letter-divider">
+              <span class="divider-line"></span>
+              <span class="divider-gem">✦</span>
+              <span class="divider-line"></span>
+            </div>
+          </header>
+
+          <!-- Letter Body Chapters (Tanglish - Authentic Emotional Text) -->
+          <div class="letter-body">
+
+            <!-- Chapter 1 -->
+            <section class="letter-chapter" data-chapter="1">
+              <div class="chapter-tag">
+                <span class="tag-number">01</span>
+                <span class="tag-title">Chapter One</span>
+              </div>
+              <h3 class="chapter-heading">Oru unexpected beginning...</h3>
+              <p class="letter-paragraph">
+                Namma first time meet pannathu school la thaan. Aana appolaam nee yaaru nu kooda enakku theriyathu. Unna pathi enakku therinja ore vishayam, summa summa mayakkam pottu keela vizhuva la... andha ponnu nu thaan 😅
+              </p>
+              <p class="letter-paragraph">
+                Andha time la kooda unta pesanum nu oru vaatti kooda thonunathu illa. Athukku oru reason, nee already committed nu enakku therinjirunthathu. Basic ah committed girls kitta avlo va pesurathu enakku pidikkaathu. Athanaala unta pesura thought eh appo enakku illa.
+              </p>
+            </section>
+
+            <!-- Chapter 2 -->
+            <section class="letter-chapter" data-chapter="2">
+              <div class="chapter-tag">
+                <span class="tag-number">02</span>
+                <span class="tag-title">Chapter Two</span>
+              </div>
+              <h3 class="chapter-heading">The unexpected message...</h3>
+              <p class="letter-paragraph">
+                School mudinchu oru two years irukkum nu nenaikkuren. 10 August 2025... annaiku unna white dress la paathen. Sathish kitta message la pesitu iruntha.
+              </p>
+              <p class="letter-paragraph">
+                Ennamo antha moment la, ulmanasu 'message pannu da' nu sonna maari irunthuchu. Seri, ithukku munnadi intha ponnu kitta pesunathe illaye nu oru thought vera. Athanaala Sathish ah oru key ah use panni, first time unakku message panninen.
+              </p>
+              <p class="letter-paragraph">
+                'Na Karthiii... ennavam Sathish ku?' nu casual ah message panninen. Aana nee ivlo casual ah en kitta pesuva nu naan expect pannave illa. Athula irunthu thaan oru confidence vanthuchu. Apdiye daily pesa aarambichom... poga poga calls la pesavum aarambichom.
+              </p>
+            </section>
+
+            <!-- Chapter 3 -->
+            <section class="letter-chapter" data-chapter="3">
+              <div class="chapter-tag">
+                <span class="tag-number">03</span>
+                <span class="tag-title">Chapter Three</span>
+              </div>
+              <h3 class="chapter-heading">A friendship I never expected...</h3>
+              <p class="letter-paragraph">
+                Neraya vishayangal share pannom. Neraya kathukittom. En life la oru best chapter ah irukkura alavukku, unta irunthu neraya kathukitte irukken.
+              </p>
+              <p class="letter-paragraph highlight-quote">
+                Nee evlo thaan odanju ponaalum, intha age la un family ah nee paathukura vishayathukku nijamaave oru periya hats off. Un strength ah naan romba admire panren.
+              </p>
+              <p class="letter-paragraph">
+                Starting la pesura konja naal la, namma pesaama irunthirukkalaam nu kooda yosichirukken. Ennala un life la ethuvum wrong ah nadakka koodathu nu thonuchu.
+              </p>
+              <p class="letter-paragraph">
+                Aana poga poga, 'Ithu oru nalla friendship ah irukku... un life la naanum oru best chapter ah irukka try pannalaame' nu thonuchu. Andha small try thaan, inniku nee ennoda best female friend nu sollura alavukku oru beautiful bond ah grow aachu.
+              </p>
+            </section>
+
+            <!-- Chapter 4 -->
+            <section class="letter-chapter" data-chapter="4">
+              <div class="chapter-tag">
+                <span class="tag-number">04</span>
+                <span class="tag-title">Chapter Four</span>
+              </div>
+              <h3 class="chapter-heading">You mean a lot...</h3>
+              <p class="letter-paragraph">
+                Nejamaave enakku kedacha best soul persons la nee oruthi.
+              </p>
+              <p class="letter-paragraph">
+                Naan neraya time unakku pidikkaatha vishayangal kooda share pannirukkalaam. Aana atha share pannumbothu, un point of view la irunthu paatha athu thappa irunthirukkalaam nu enakku theriyum.
+              </p>
+              <p class="letter-paragraph">
+                Naan atha unta pesunathu, unakku kashtam kudukkanum nu illa. Naan experience pannina sila vishayangal la irunthu, nee atha vida better ah, oru strong person ah grow aaganum nu thaan en intention.
+              </p>
+              <p class="letter-paragraph personal-note">
+                Aana athu unakku eppovathu hurt panniruntha, please mannichuru.
+              </p>
+            </section>
+
+            <!-- Chapter 5 -->
+            <section class="letter-chapter" data-chapter="5">
+              <div class="chapter-tag">
+                <span class="tag-number">05</span>
+                <span class="tag-title">Chapter Five</span>
+              </div>
+              <h3 class="chapter-heading">For your new chapter...</h3>
+              <p class="letter-paragraph">
+                Innaiku un birthday... so old things ellam leave pannitu, un future la happiness, peace, success mattum neraya irukkanum nu manasara wish panren.
+              </p>
+              <p class="letter-paragraph signoff-blessing">
+                Life long happy ah, peaceful ah iru.<br>
+                <strong>God bless you, my dear best friend. ❤️</strong>
+              </p>
+            </section>
+
+          </div>
+
+          <!-- Letter Card Footer with Next Action -->
+          <footer class="letter-card-footer">
+            <div class="wax-seal" aria-hidden="true">
+              <span class="seal-inner">M</span>
+            </div>
+            <button id="to-page-3-btn" class="action-btn primary-glow-btn" aria-label="Open One Last Surprise">
+              <span class="btn-text">One last surprise</span>
+              <span class="btn-arrow">→</span>
+            </button>
+          </footer>
+
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- ========================================== -->
+    <!-- PAGE 3: FINAL CINEMATIC BIRTHDAY REVEAL    -->
+    <!-- ========================================== -->
+    <section id="page-3" class="page-screen" aria-label="Birthday Reveal for Muthu">
+      <div class="screen-content birthday-screen-layout">
+
+        <!-- Ambient Glow Aura behind the cake -->
+        <div class="celebration-aura" aria-hidden="true"></div>
+
+        <!-- Glowing Star Sprinkles Header -->
+        <div class="birthday-intro-badge reveal-item" style="--delay: 1;">
+          <span class="twinkle-star">✨</span>
+          <span>A SPECIAL MOMENT FOR YOU</span>
+          <span class="twinkle-star">✨</span>
+        </div>
+
+        <!-- Custom Illustrated SVG Birthday Cake with Flickering Candles -->
+        <div class="cake-container reveal-item" style="--delay: 2;" role="img" aria-label="Birthday Cake with 3 Glowing Candles">
+          <svg class="cake-svg" viewBox="0 0 320 280" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <!-- Plate Shadow Gradient -->
+              <radialGradient id="plateShadow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#020617" stop-opacity="0.8"/>
+                <stop offset="100%" stop-color="#020617" stop-opacity="0"/>
+              </radialGradient>
+
+              <!-- Cake Base Gradient (Rich Velvet Midnight / Deep Berry) -->
+              <linearGradient id="cakeBaseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#1e1b4b"/>
+                <stop offset="50%" stop-color="#312e81"/>
+                <stop offset="100%" stop-color="#1e1b4b"/>
+              </linearGradient>
+
+              <!-- Cake Top Tier Gradient -->
+              <linearGradient id="cakeTopGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#2e1065"/>
+                <stop offset="50%" stop-color="#4c1d95"/>
+                <stop offset="100%" stop-color="#2e1065"/>
+              </linearGradient>
+
+              <!-- Cake Cream / Frosting Gradient -->
+              <linearGradient id="frostingGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#f8fafc"/>
+                <stop offset="100%" stop-color="#cbd5e1"/>
+              </linearGradient>
+
+              <!-- Lavender Cream Accent -->
+              <linearGradient id="creamAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#c084fc"/>
+                <stop offset="50%" stop-color="#e9d5ff"/>
+                <stop offset="100%" stop-color="#c084fc"/>
+              </linearGradient>
+
+              <!-- Candle Striped Pattern -->
+              <linearGradient id="candleGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#93c5fd"/>
+                <stop offset="50%" stop-color="#bfdbfe"/>
+                <stop offset="100%" stop-color="#60a5fa"/>
+              </linearGradient>
+              <linearGradient id="candleGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#f472b6"/>
+                <stop offset="50%" stop-color="#fbcfe8"/>
+                <stop offset="100%" stop-color="#ec4899"/>
+              </linearGradient>
+              <linearGradient id="candleGrad3" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#facc15"/>
+                <stop offset="50%" stop-color="#fef08a"/>
+                <stop offset="100%" stop-color="#eab308"/>
+              </linearGradient>
+
+              <!-- Candle Flame Core & Glow -->
+              <radialGradient id="flameGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="30%" stop-color="#fef08a"/>
+                <stop offset="70%" stop-color="#f97316"/>
+                <stop offset="100%" stop-color="#ea580c" stop-opacity="0"/>
+              </radialGradient>
+
+              <!-- Filter for Magical Flame Sparkle Glow -->
+              <filter id="flameGlowFilter" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="3" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Shadow underneath plate -->
+            <ellipse cx="160" cy="260" rx="125" ry="14" fill="url(#plateShadow)"/>
+
+            <!-- Elegant Ceramic Stand / Plate -->
+            <ellipse cx="160" cy="254" rx="118" ry="11" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2" stroke-opacity="0.5"/>
+            <ellipse cx="160" cy="251" rx="112" ry="9" fill="#0f172a"/>
+
+            <!-- ================= TIER 1 (BOTTOM) ================= -->
+            <!-- Tier 1 Base Cylinder -->
+            <path d="M 72 195 C 72 186, 248 186, 248 195 L 248 234 C 248 246, 72 246, 72 234 Z" fill="url(#cakeBaseGrad)" stroke="#4338ca" stroke-width="0.8"/>
+            <ellipse cx="160" cy="195" rx="88" ry="14" fill="#312e81"/>
+
+            <!-- Tier 1 Frosting Drips -->
+            <path d="M 72 196 
+                     C 80 214, 88 214, 96 198
+                     C 106 218, 116 218, 126 198
+                     C 136 220, 148 220, 160 198
+                     C 172 221, 184 221, 194 198
+                     C 204 217, 214 217, 224 198
+                     C 234 213, 242 211, 248 196
+                     L 248 194 C 248 186, 72 186, 72 194 Z" 
+                  fill="url(#frostingGrad)"/>
+
+            <!-- Tier 1 Pearl Border Beads -->
+            <g fill="#e0e7ff" opacity="0.85">
+              <circle cx="82" cy="235" r="2.5"/><circle cx="98" cy="238" r="2.5"/><circle cx="114" cy="240" r="2.5"/>
+              <circle cx="130" cy="242" r="2.5"/><circle cx="146" cy="243" r="2.5"/><circle cx="162" cy="243" r="2.5"/>
+              <circle cx="178" cy="243" r="2.5"/><circle cx="194" cy="241" r="2.5"/><circle cx="210" cy="239" r="2.5"/>
+              <circle cx="226" cy="237" r="2.5"/><circle cx="238" cy="234" r="2.5"/>
+            </g>
+
+            <!-- ================= TIER 2 (TOP) ================= -->
+            <!-- Tier 2 Base Cylinder -->
+            <path d="M 98 142 C 98 134, 222 134, 222 142 L 222 180 C 222 190, 98 190, 98 180 Z" fill="url(#cakeTopGrad)" stroke="#6d28d9" stroke-width="0.8"/>
+            <ellipse cx="160" cy="142" rx="62" ry="11" fill="#4c1d95"/>
+
+            <!-- Tier 2 Frosting Drips -->
+            <path d="M 98 143
+                     C 108 160, 118 160, 126 145
+                     C 134 163, 144 163, 152 145
+                     C 162 165, 172 165, 182 145
+                     C 192 162, 202 162, 210 145
+                     C 216 156, 220 154, 222 143
+                     L 222 141 C 222 134, 98 134, 98 141 Z"
+                  fill="url(#creamAccent)"/>
+
+            <!-- Top Cream Swirls -->
+            <g fill="#f8fafc" opacity="0.95">
+              <ellipse cx="114" cy="141" rx="5" ry="4"/>
+              <ellipse cx="132" cy="143" rx="5" ry="4"/>
+              <ellipse cx="150" cy="144" rx="5" ry="4"/>
+              <ellipse cx="168" cy="144" rx="5" ry="4"/>
+              <ellipse cx="186" cy="143" rx="5" ry="4"/>
+              <ellipse cx="204" cy="141" rx="5" ry="4"/>
+            </g>
+
+            <!-- ================= 3 GLOWING CANDLES ================= -->
+            <!-- CANDLE 1 (Left) -->
+            <g class="cake-candle candle-left" data-candle="1">
+              <!-- Wick -->
+              <line x1="128" y1="116" x2="128" y2="108" stroke="#334155" stroke-width="2"/>
+              <!-- Candle Body -->
+              <rect x="124" y="116" width="8" height="30" rx="3" fill="url(#candleGrad1)"/>
+              <ellipse cx="128" cy="116" rx="4" ry="1.5" fill="#dbeafe"/>
+              <!-- Flame Halo Aura -->
+              <ellipse class="flame-aura flame-flicker-1" cx="128" cy="98" rx="14" ry="16" fill="url(#flameGlow)" opacity="0.75" filter="url(#flameGlowFilter)"/>
+              <!-- Teardrop Flame Core -->
+              <path class="flame-body flame-flicker-1" d="M 128 88 C 124 96, 122 101, 128 107 C 134 101, 132 96, 128 88 Z" fill="#fff" filter="url(#flameGlowFilter)"/>
+              <!-- Inner Yellow Core -->
+              <ellipse class="flame-inner flame-flicker-1" cx="128" cy="101" rx="2.5" ry="4" fill="#fef08a"/>
+            </g>
+
+            <!-- CANDLE 2 (Center - Slightly Taller) -->
+            <g class="cake-candle candle-center" data-candle="2">
+              <!-- Wick -->
+              <line x1="160" y1="110" x2="160" y2="101" stroke="#334155" stroke-width="2"/>
+              <!-- Candle Body -->
+              <rect x="156" y="110" width="8" height="36" rx="3" fill="url(#candleGrad2)"/>
+              <ellipse cx="160" cy="110" rx="4" ry="1.5" fill="#fce7f3"/>
+              <!-- Flame Halo Aura -->
+              <ellipse class="flame-aura flame-flicker-2" cx="160" cy="90" rx="16" ry="18" fill="url(#flameGlow)" opacity="0.85" filter="url(#flameGlowFilter)"/>
+              <!-- Teardrop Flame Core -->
+              <path class="flame-body flame-flicker-2" d="M 160 79 C 155 88, 153 93, 160 100 C 167 93, 165 88, 160 79 Z" fill="#fff" filter="url(#flameGlowFilter)"/>
+              <!-- Inner Yellow Core -->
+              <ellipse class="flame-inner flame-flicker-2" cx="160" cy="94" rx="3" ry="4.5" fill="#fef08a"/>
+            </g>
+
+            <!-- CANDLE 3 (Right) -->
+            <g class="cake-candle candle-right" data-candle="3">
+              <!-- Wick -->
+              <line x1="192" y1="116" x2="192" y2="108" stroke="#334155" stroke-width="2"/>
+              <!-- Candle Body -->
+              <rect x="188" y="116" width="8" height="30" rx="3" fill="url(#candleGrad3)"/>
+              <ellipse cx="192" cy="116" rx="4" ry="1.5" fill="#fef9c3"/>
+              <!-- Flame Halo Aura -->
+              <ellipse class="flame-aura flame-flicker-3" cx="192" cy="98" rx="14" ry="16" fill="url(#flameGlow)" opacity="0.75" filter="url(#flameGlowFilter)"/>
+              <!-- Teardrop Flame Core -->
+              <path class="flame-body flame-flicker-3" d="M 192 88 C 188 96, 186 101, 192 107 C 198 101, 196 96, 192 88 Z" fill="#fff" filter="url(#flameGlowFilter)"/>
+              <!-- Inner Yellow Core -->
+              <ellipse class="flame-inner flame-flicker-3" cx="192" cy="101" rx="2.5" ry="4" fill="#fef08a"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Celebratory Headings and Titles -->
+        <header class="birthday-headings-wrap">
+          <h1 class="birthday-main-heading reveal-item" style="--delay: 3;">HAPPY BIRTHDAY</h1>
+          <h2 class="birthday-sub-heading reveal-item" style="--delay: 4;">MY DEAR BEST FRIEND ❤️</h2>
+        </header>
+
+        <!-- Birthday Emotional Letter Card on Page 3 -->
+        <article class="birthday-message-card reveal-item" style="--delay: 5;">
+          <div class="message-salutation">Hey Muthu... ❤️</div>
+
+          <div class="birthday-message-content">
+            <p>
+              Unnoda birthday va naan epdi marappen? 'Marantaya?' nu en taaye ketta, atha epdi unta solluven, lusu. 😂❤️
+            </p>
+            <p>
+              School la unna yaaru nu kooda theriyama iruntha naan, oru unexpected message la start aana namma friendship, inniku en life la ivlo important ah maarum nu appo nenachirukka maaten. Andha random message la start aana namma conversations, calls, share pannina neraya vishayangal... ellame enakku romba special.
+            </p>
+            <p>
+              Inniku nee ennoda best female friend ah irukura. Un life la naanum oru nalla chapter ah irukkanum nu nenacha andha small thought, inniku ivlo beautiful friendship ah maarirukku. Athanaala un birthday enakku just another date illa.
+            </p>
+            <p>
+              Unna sirikka vekkanum, unakku happy ah irukka reasons kudukkanum, nee kastapadumbothu un kooda irukkanum nu eppovume nenachitu iruppen.
+            </p>
+            <p class="highlight-birthday-callout">
+              Happy birthday, Muthu. ❤️
+            </p>
+            <p>
+              Life la evlo changes vanthalum, nee eppovume happy ah, peaceful ah, un family kooda nalla irukkanum. Un dreams ellam nadakkanum. Un smile mattum endha situation la yum maranjida koodathu.
+            </p>
+            <p class="final-wish-tag">
+              God bless you always, lusu. Namma friendship ipdiye beautiful ah irukkanum. 🫂❤️
+            </p>
+          </div>
+
+          <div class="birthday-card-divider">
+            <span class="star-sparkle">✦</span>
+            <span class="divider-line"></span>
+            <span class="star-sparkle">✦</span>
+          </div>
+
+          <!-- Final Memorable Closing Line -->
+          <footer class="birthday-closing-quote">
+            <p class="quote-text">
+              “Some unexpected beginnings become unforgettable chapters. ❤️”
+            </p>
+          </footer>
+        </article>
+
+        <!-- Replay Section -->
+        <div class="replay-action-zone reveal-item" style="--delay: 6;">
+          <button id="replay-journey-btn" class="action-btn secondary-ghost-btn" aria-label="Replay our little journey">
+            <span class="replay-icon">↻</span>
+            <span class="btn-text">Replay our little journey</span>
+          </button>
+          <p class="replay-footnote">A memory crafted with warmth, gratitude and friendship.</p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
